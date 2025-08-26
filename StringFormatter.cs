@@ -12,23 +12,26 @@ namespace PointsBet_Backend_Online_Code_Test
       - Fixing typos
       - Any other light-weight optimisation
     */
-    public class StringFormatter
+    public static class StringFormatter
     {
-
         //Code to improve
-        public static string ToCommaSepatatedList(string[] items, string quote)
+        public static string ToCommaSeparatedList(string[] items, string quote)
         {
-            StringBuilder qry = new StringBuilder(string.Format("{0}{1}{0}", quote, items[0]));
-
-            if (items.Length > 1)
+            //First test if array is null or empty
+            if (items == null || items.Length == 0)
             {
-                for (int i = 1; i < items.Length; i++)
-                {
-                    qry.Append(string.Format(", {0}{1}{0}", quote, items[i]));
-                }
+                return string.Empty;
             }
 
-            return qry.ToString();
+            //Test if quote is null or empty
+            if (string.IsNullOrEmpty(quote))
+            {
+                return string.Join(", ", items);
+            }
+
+            //Unnecessary loop removed
+            //String interpolation instead string.format
+            return string.Join(", ", items.Select(item => $"{quote}{item}{quote}"));
         }
     }
 }
